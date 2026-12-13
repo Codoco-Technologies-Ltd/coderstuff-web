@@ -1,0 +1,32 @@
+{
+  "app": { "name": "CoderStuff One", "skip": "Skip to content" },
+  "nav": {
+    "label": "Main menu",
+    "open": "Open menu",
+    "close": "Close menu",
+    "general": "General",
+    "money": "Money",
+    "insights": "Insights",
+    "home": "Home",
+    "employees": "Employees",
+    "attendance": "Attendance",
+    "payroll": "Payroll",
+    "reports": "Report studio"
+  },
+  "actions": {
+    "theme": "Switch light or dark",
+    "language": "Language",
+    "retry": "Try again",
+    "home": "Back to home"
+  },
+  "state": {
+    "loading": "Loading",
+    "empty": { "title": "Nothing here yet", "body": "This section is still being built." },
+    "error": { "title": "Something went wrong", "body": "Reload the page and try again." },
+    "forbidden": {
+      "title": "You don't have access",
+      "body": "Ask your administrator for this permission."
+    },
+    "notFound": { "title": "Page not found", "body": "Check the address, or go back to home." }
+  }
+}

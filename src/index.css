@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Utilities such as bg-surface and text-muted come from the shared tokens. */
+@theme inline {
+  --color-ground: var(--cs-color-ground);
+  --color-surface: var(--cs-color-surface);
+  --color-raised: var(--cs-color-surface-raised);
+  --color-fg: var(--cs-color-text);
+  --color-muted: var(--cs-color-text-muted);
+  --color-line: var(--cs-color-border);
+  --color-control: var(--cs-color-border-control);
+  --color-accent: var(--cs-color-accent);
+  --color-danger: var(--cs-color-danger);
+  --font-sans: var(--cs-font-sans);
+}
+
+@layer base {
+  body {
+    background: var(--cs-gradient-backdrop) fixed;
+    color: var(--cs-color-text);
+    font-family: var(--cs-font-sans);
+    font-size: var(--cs-text-base);
+    min-height: 100vh;
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--cs-color-focus);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .panel {
+    background: var(--cs-gradient-panel);
+    border: 1px solid var(--cs-color-border);
+    border-radius: var(--cs-radius-panel);
+    box-shadow: var(--cs-shadow-panel);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cs-space-2);
+    min-height: 2.25rem;
+    padding-inline: var(--cs-space-4);
+    border-radius: var(--cs-radius-control);
+    background: var(--cs-color-surface-raised);
+    box-shadow: var(--cs-shadow-panel);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--cs-gradient-primary);
+    color: var(--cs-color-on-primary);
+  }
+}
