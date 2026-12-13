@@ -14,7 +14,15 @@ npm ci
 npm run dev
 ```
 
-Opens on http://localhost:5173.
+Open it at a company's address, for example http://demo.localhost:5173. The dev server passes `/v1` to the local
+stack on port 8088 (start `coderstuff-infra` and `coderstuff-core-api` first). For email links to open here, set
+`TENANT_LINK_BASE=http://{host}:5173` in core-api's `.env`.
+
+## Sign-in
+
+`src/auth/`: the access token stays in memory, the refresh token is an HttpOnly cookie, and `call()` renews the first
+from the second, one tab at a time. Use `call()` for every signed-in request. The app must be served from the same
+address as `/v1`.
 
 ## Checks
 

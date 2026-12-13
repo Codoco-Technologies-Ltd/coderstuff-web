@@ -3,9 +3,9 @@ import { useTranslation } from "react-i18next";
 import { NavLink, Outlet, useNavigation } from "react-router";
 import { Icon } from "../components/icons";
 import { Loading } from "../components/StateView";
-import { languages } from "../i18n";
 import { nav } from "./nav";
-import { toggleTheme } from "./theme";
+import { AccountMenu } from "./AccountMenu";
+import { Tools } from "./Tools";
 
 function Menu({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
@@ -36,7 +36,7 @@ function Menu({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function Layout() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const drawer = useRef<HTMLDialogElement>(null);
   const loading = useNavigation().state === "loading";
 
@@ -72,22 +72,9 @@ export function Layout() {
           >
             <Icon name="menu" />
           </button>
-          <div className="ms-auto flex items-center gap-2">
-            <select
-              aria-label={t("actions.language")}
-              value={i18n.language}
-              onChange={(event) => void i18n.changeLanguage(event.target.value)}
-              className="btn border border-control"
-            >
-              {Object.entries(languages).map(([code, label]) => (
-                <option key={code} value={code} lang={code}>
-                  {label}
-                </option>
-              ))}
-            </select>
-            <button className="btn" aria-label={t("actions.theme")} onClick={toggleTheme}>
-              <Icon name="theme" />
-            </button>
+          <div className="ms-auto flex min-w-0 items-center gap-2">
+            <Tools />
+            <AccountMenu />
           </div>
         </header>
         <main id="content" tabIndex={-1} className="flex flex-col gap-4">

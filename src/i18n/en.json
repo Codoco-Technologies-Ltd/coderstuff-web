@@ -1,5 +1,8 @@
 {
-  "app": { "name": "CoderStuff One", "skip": "Skip to content" },
+  "app": {
+    "name": "CoderStuff One",
+    "skip": "Skip to content"
+  },
   "nav": {
     "label": "Main menu",
     "open": "Open menu",
@@ -17,16 +20,145 @@
     "theme": "Switch light or dark",
     "language": "Language",
     "retry": "Try again",
-    "home": "Back to home"
+    "home": "Back to home",
+    "show": "Show",
+    "hide": "Hide",
+    "showPassword": "Show password",
+    "backToSignIn": "Back to sign in",
+    "hidePassword": "Hide password"
   },
   "state": {
     "loading": "Loading",
-    "empty": { "title": "Nothing here yet", "body": "This section is still being built." },
-    "error": { "title": "Something went wrong", "body": "Reload the page and try again." },
+    "empty": {
+      "title": "Nothing here yet",
+      "body": "This section is still being built."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "body": "Reload the page and try again."
+    },
     "forbidden": {
       "title": "You don't have access",
       "body": "Ask your administrator for this permission."
     },
-    "notFound": { "title": "Page not found", "body": "Check the address, or go back to home." }
+    "notFound": {
+      "title": "Page not found",
+      "body": "Check the address, or go back to home."
+    }
+  },
+  "field": {
+    "identifier": "Email, phone or employee ID",
+    "password": "Password",
+    "yourPassword": "Your password",
+    "newPassword": "New password",
+    "passwordRule": "New passwords need at least 10 characters.",
+    "code": "Code",
+    "email": "Email",
+    "name": "Name",
+    "phone": "Phone"
+  },
+  "signIn": {
+    "title": "Sign in",
+    "submit": "Sign in",
+    "forgot": "Forgot password?",
+    "ended": "Your session ended. Sign in again."
+  },
+  "code": {
+    "title": "Enter your code",
+    "body": "Open your authenticator app and type the 6-digit code.",
+    "backupBody": "Type one of your backup codes. Each works once.",
+    "submit": "Verify",
+    "useBackup": "Use a backup code instead",
+    "useApp": "Use the app code instead"
+  },
+  "forgot": {
+    "title": "Reset your password",
+    "submit": "Send link",
+    "sent": "If that address has an account, a link is on its way. It works once, for 1 hour.",
+    "noEmail": "No email on your account? Ask your administrator."
+  },
+  "reset": {
+    "title": "Choose a new password",
+    "submit": "Save password",
+    "done": "Password saved. Sign in with it."
+  },
+  "invitation": {
+    "title": "Join your company",
+    "submit": "Join",
+    "body": "Set a password to finish. If you already use CoderStuff One, type your current password.",
+    "done": "You have joined. Sign in to continue."
+  },
+  "link": {
+    "title": "This link no longer works",
+    "body": "It was already used or has expired. Ask for a new one.",
+    "again": "Send a new reset link"
+  },
+  "mfa": {
+    "title": "Set up two-step sign-in",
+    "body": "You will type a code from an authenticator app when signing in.",
+    "ownerBody": "Company owners need this before anything else.",
+    "start": "Continue",
+    "qr": "QR code for your authenticator app",
+    "key": "Can't scan? Type this key:",
+    "code": "6-digit code from the app",
+    "turnOn": "Turn on"
+  },
+  "codes": {
+    "title": "Save your backup codes",
+    "body": "Each works once if you lose your phone. You will not see them again.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download",
+    "saved": "I have saved these codes",
+    "continue": "Continue"
+  },
+  "account": {
+    "title": "Your account",
+    "companies": "Your companies",
+    "signInThere": "sign in there",
+    "signOut": "Sign out"
+  },
+  "profile": {
+    "title": "Profile",
+    "none": "Not added",
+    "readOnly": "Ask your administrator to change these."
+  },
+  "password": {
+    "title": "Password",
+    "current": "Current password",
+    "submit": "Change password",
+    "note": "Changing it signs out your other devices.",
+    "done": "Password changed."
+  },
+  "twoStep": {
+    "title": "Two-step sign-in",
+    "on": "It is on.",
+    "off": "It is off.",
+    "setUp": "Set up",
+    "turnOff": "Turn off",
+    "ownerWarning": "As the owner you will have to set it up again before doing anything else."
+  },
+  "devices": {
+    "title": "Signed-in devices",
+    "current": "This device",
+    "unknown": "Unknown device",
+    "end": "Sign out device",
+    "endOthers": "Sign out all other devices",
+    "confirm": "Sign out this device?",
+    "confirmOthers": "Sign out every other device?",
+    "onlyThis": "Only this device is signed in."
+  },
+  "error": {
+    "offline": "Can't reach the server. Check your connection and try again.",
+    "generic": "That did not work. Try again.",
+    "invalid_credentials": "These details do not match.",
+    "invalid_code": "That code is not right or has expired.",
+    "invalid_link": "This link is not valid any more.",
+    "wrong_password": "The password is not right.",
+    "mfa_already_on": "Two-step sign-in is already on.",
+    "email_in_use": "That email is already used.",
+    "password_rule": "Choose a longer password that has not appeared in a data leak (at least 10 characters).",
+    "too_many_attempts_one": "Too many attempts. Try again in {{count}} minute.",
+    "too_many_attempts_other": "Too many attempts. Try again in {{count}} minutes."
   }
 }

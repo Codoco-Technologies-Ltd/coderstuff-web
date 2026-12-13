@@ -2,12 +2,23 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { createMemoryRouter, type RouteObject } from "react-router";
 import { RouterProvider } from "react-router/dom";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { fakeServer, me } from "./auth/fake-server";
+import * as session from "./auth/session";
 import bn from "./i18n/bn.json";
 import en from "./i18n/en.json";
 import { routes } from "./app/routes";
 import i18n from "./i18n";
 
+beforeEach(async () => {
+  session.reset();
+  fakeServer({
+    "POST /auth/refresh": { body: { access_token: "a1" } },
+    "GET /me": { body: me },
+    "GET /me/companies": { body: { data: [] } },
+  });
+  await session.restore();
+});
 afterEach(cleanup);
 
 const open = (path: string, table: RouteObject[] = routes) =>

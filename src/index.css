@@ -54,6 +54,30 @@
     font-weight: 600;
     white-space: nowrap;
   }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding-inline: var(--cs-space-3);
+    border: 1px solid var(--cs-color-border-control);
+    border-radius: var(--cs-radius-field);
+    background: var(--cs-color-ground);
+    /* 16px keeps phones from zooming in on focus. */
+    font-size: 1rem;
+  }
+  .link {
+    color: var(--cs-color-accent);
+    font-weight: 600;
+    min-height: 1.5rem;
+  }
+  @media (pointer: coarse) {
+    .btn {
+      min-height: 2.75rem;
+    }
+  }
   .btn-primary {
     background: var(--cs-gradient-primary);
     color: var(--cs-color-on-primary);
