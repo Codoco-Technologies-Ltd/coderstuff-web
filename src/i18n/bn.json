@@ -169,7 +169,8 @@
     "system_role": "তৈরি করা ভূমিকা বদলানো যায় না।",
     "already_assigned": "তাঁদের এই ভূমিকা আগেই আছে।",
     "forbidden": "আপনার এটি করার অনুমতি নেই।",
-    "name_taken": "এই নামে একটি ভূমিকা আগেই আছে।"
+    "name_taken": "এই নামে একটি ভূমিকা আগেই আছে।",
+    "in_use": "এটি এখনও ব্যবহার হচ্ছে, তাই সরানো যাবে না।"
   },
   "list": {
     "range": "{{total}}টির মধ্যে {{from}}–{{to}}",
@@ -267,7 +268,7 @@
     "unsaved_other": "{{count}}টি পরিবর্তন সংরক্ষিত হয়নি"
   },
   "module": {
-    "core": "অ্যাক্সেস নিয়ন্ত্রণ"
+    "core": "প্রশাসন"
   },
   "audit": {
     "title": "অডিট লগ",
@@ -325,7 +326,33 @@
     "field_revoked_at": "বন্ধ হয়েছে",
     "field_created_at": "তৈরি",
     "field_id": "রেফারেন্স",
-    "onePerson": "বাছাই করা একজন"
+    "onePerson": "বাছাই করা একজন",
+    "kind_company": "কোম্পানি",
+    "kind_branch": "শাখা",
+    "kind_department": "বিভাগ",
+    "kind_settings": "সেটিং",
+    "action_company_created": "কোম্পানি যোগ করেছেন",
+    "action_company_updated": "কোম্পানি বদলেছেন",
+    "action_company_deleted": "কোম্পানি সরিয়েছেন",
+    "action_branch_created": "শাখা যোগ করেছেন",
+    "action_branch_updated": "শাখা বদলেছেন",
+    "action_branch_deleted": "শাখা সরিয়েছেন",
+    "action_department_created": "বিভাগ যোগ করেছেন",
+    "action_department_updated": "বিভাগ বদলেছেন",
+    "action_department_deleted": "বিভাগ সরিয়েছেন",
+    "action_settings_updated": "সেটিং বদলেছেন",
+    "field_legal_name": "আইনি নাম",
+    "field_tax_id": "কর নম্বর",
+    "field_country_code": "দেশ",
+    "field_currency_code": "মুদ্রা",
+    "field_is_active": "সক্রিয়",
+    "field_company_id": "কোম্পানি",
+    "field_address": "ঠিকানা",
+    "field_timezone": "সময় অঞ্চল",
+    "field_parent_id": "যার অধীনে",
+    "field_locale": "ভাষা",
+    "field_week_start": "সপ্তাহ শুরু",
+    "field_fiscal_year_start_month": "অর্থবছর শুরুর মাস"
   },
   "perm": {
     "core_role_view": "ভূমিকা ও সেগুলোর অনুমতি দেখা",
@@ -337,6 +364,11 @@
     "core_assignment_delete": "ভূমিকা সরিয়ে নেওয়া",
     "core_audit_view": "অডিট লগ পড়া",
     "core_delegation_view": "কে কার হয়ে কাজ করছেন তা দেখা",
-    "core_delegation_delete": "অন্যের হস্তান্তর বন্ধ করা"
+    "core_delegation_delete": "অন্যের হস্তান্তর বন্ধ করা",
+    "core_organisation_view": "কোম্পানি, শাখা ও বিভাগ দেখা",
+    "core_organisation_create": "কোম্পানি, শাখা ও বিভাগ যোগ করা",
+    "core_organisation_update": "কোম্পানি, শাখা ও বিভাগ বদলানো",
+    "core_organisation_delete": "কোম্পানি, শাখা ও বিভাগ সরানো",
+    "core_settings_update": "ভাষা, সময় অঞ্চল, মুদ্রা ও ক্যালেন্ডার সেটিং বদলানো"
   }
 }

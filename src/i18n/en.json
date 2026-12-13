@@ -169,7 +169,8 @@
     "system_role": "Built-in roles cannot be changed.",
     "already_assigned": "They already hold this role.",
     "forbidden": "You don't have permission to do that.",
-    "name_taken": "A role with this name already exists."
+    "name_taken": "A role with this name already exists.",
+    "in_use": "Something still uses this, so it cannot be removed."
   },
   "list": {
     "range": "{{from}}–{{to}} of {{total}}",
@@ -267,7 +268,7 @@
     "unsaved_other": "{{count}} changes not saved"
   },
   "module": {
-    "core": "Access control"
+    "core": "Administration"
   },
   "audit": {
     "title": "Audit log",
@@ -325,7 +326,33 @@
     "field_revoked_at": "Ended",
     "field_created_at": "Created",
     "field_id": "Reference",
-    "onePerson": "One chosen person"
+    "onePerson": "One chosen person",
+    "kind_company": "Companies",
+    "kind_branch": "Branches",
+    "kind_department": "Departments",
+    "kind_settings": "Settings",
+    "action_company_created": "Added a company",
+    "action_company_updated": "Changed a company",
+    "action_company_deleted": "Removed a company",
+    "action_branch_created": "Added a branch",
+    "action_branch_updated": "Changed a branch",
+    "action_branch_deleted": "Removed a branch",
+    "action_department_created": "Added a department",
+    "action_department_updated": "Changed a department",
+    "action_department_deleted": "Removed a department",
+    "action_settings_updated": "Changed settings",
+    "field_legal_name": "Legal name",
+    "field_tax_id": "Tax ID",
+    "field_country_code": "Country",
+    "field_currency_code": "Currency",
+    "field_is_active": "Active",
+    "field_company_id": "Company",
+    "field_address": "Address",
+    "field_timezone": "Time zone",
+    "field_parent_id": "Under",
+    "field_locale": "Language",
+    "field_week_start": "Week starts on",
+    "field_fiscal_year_start_month": "Fiscal year starts in month"
   },
   "perm": {
     "core_role_view": "See roles and what they allow",
@@ -337,6 +364,11 @@
     "core_assignment_delete": "Take roles away",
     "core_audit_view": "Read the audit log",
     "core_delegation_view": "See who is acting for whom",
-    "core_delegation_delete": "End another person's delegation"
+    "core_delegation_delete": "End another person's delegation",
+    "core_organisation_view": "See companies, branches and departments",
+    "core_organisation_create": "Add companies, branches and departments",
+    "core_organisation_update": "Change companies, branches and departments",
+    "core_organisation_delete": "Remove companies, branches and departments",
+    "core_settings_update": "Change language, time zone, currency and calendar settings"
   }
 }

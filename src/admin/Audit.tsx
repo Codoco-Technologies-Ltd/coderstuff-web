@@ -113,7 +113,17 @@ export function AuditPage() {
             onChange={(event) => filters.set("action", event.target.value)}
           >
             <option value="">{t("audit.everything")}</option>
-            {(["role", "assignment", "delegation"] as const).map((kind) => (
+            {(
+              [
+                "role",
+                "assignment",
+                "delegation",
+                "company",
+                "branch",
+                "department",
+                "settings",
+              ] as const
+            ).map((kind) => (
               <option key={kind} value={kind}>
                 {t(`audit.kind_${kind}`)}
               </option>
