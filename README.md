@@ -28,6 +28,12 @@ address as `/v1`.
 
 `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 
+## Administration screens
+
+`src/admin/`: users, roles and the audit log. A menu entry with `needs` shows only to someone who holds that
+permission; the API checks every request anyway. Read with `useLoad` inside `<Loaded>`, which covers loading,
+refused, not found and failed. Permission names are translated under `perm.` in `src/i18n/`.
+
 ## Adding a page
 
 Add the menu entry in `src/app/nav.ts`, its route in `src/app/routes.tsx`, and its texts in every file of `src/i18n/`.

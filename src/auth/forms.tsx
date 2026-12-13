@@ -17,8 +17,14 @@ function problemText(error: unknown, t: TFunction): string {
     case "wrong_password":
     case "mfa_already_on":
     case "email_in_use":
+    case "cannot_grant":
+    case "role_in_use":
+    case "system_role":
+    case "already_assigned":
+    case "forbidden":
       return t(`error.${error.code}`);
   }
+  if (error.status === 422 && error.errors.name) return t("error.name_taken");
   if (error.status === 422 && error.errors.password) return t("error.password_rule");
   return t("error.generic");
 }

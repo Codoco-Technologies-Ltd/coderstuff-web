@@ -7,6 +7,8 @@ export interface Me {
   is_owner: boolean;
   mfa_enabled: boolean;
   mfa_setup_required: boolean;
+  /** What this person may open company-wide. */
+  permissions: string[];
 }
 
 interface Tokens {
@@ -74,7 +76,7 @@ function refresh(): Promise<boolean> {
   return refreshing;
 }
 
-type Method = "get" | "post" | "delete";
+type Method = "get" | "post" | "put" | "delete";
 
 /** A request as the signed-in person, renewing the access token once if it has run out. */
 export async function call<T = void>(
@@ -95,7 +97,16 @@ export async function call<T = void>(
 }
 
 export async function loadMe() {
-  set({ status: "signedIn", me: await call<Me>("get", "/me"), ended: false });
+  const me = await call<Me>("get", "/me");
+  let permissions: string[] = [];
+  if (!me.mfa_setup_required) {
+    // Without the list only the administration menu is missing; the rest works.
+    permissions = await call<{ data: string[] }>("get", "/me/permissions").then(
+      (answer) => answer.data,
+      () => [],
+    );
+  }
+  set({ status: "signedIn", me: { ...me, permissions }, ended: false });
 }
 
 /** Picks up the session the browser already has, once per page load. */

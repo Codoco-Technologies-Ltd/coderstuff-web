@@ -13,6 +13,9 @@
   --color-control: var(--cs-color-border-control);
   --color-accent: var(--cs-color-accent);
   --color-danger: var(--cs-color-danger);
+  --color-success: var(--cs-color-success);
+  --color-warning: var(--cs-color-warning);
+  --color-primary: var(--cs-color-primary);
   --font-sans: var(--cs-font-sans);
 }
 
@@ -76,6 +79,75 @@
   @media (pointer: coarse) {
     .btn {
       min-height: 2.75rem;
+    }
+  }
+  .chip {
+    display: inline-block;
+    padding: 0.125rem 0.625rem;
+    border-radius: var(--cs-radius-control);
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    font-size: var(--cs-text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  /* A table that turns into a card per row on a phone; each cell names itself with data-label. */
+  table.cards {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .cards th {
+    text-align: start;
+    color: var(--cs-color-text-muted);
+    font-size: var(--cs-text-sm);
+    padding: var(--cs-space-2);
+    border-bottom: 1px solid var(--cs-color-border);
+  }
+  .cards th button {
+    min-height: 1.5rem;
+    font-weight: inherit;
+  }
+  .cards td {
+    padding: var(--cs-space-3) var(--cs-space-2);
+    border-bottom: 1px solid var(--cs-color-border);
+    vertical-align: top;
+  }
+  .cards tr:last-child td {
+    border-bottom: 0;
+  }
+  @media (max-width: 40rem) {
+    table.cards,
+    .cards tbody,
+    .cards tr,
+    .cards td {
+      display: block;
+    }
+    /* Still read out, and the sort button stays reachable by keyboard. */
+    .cards thead tr {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--cs-color-border);
+    }
+    .cards thead th {
+      border: 0;
+    }
+    .cards thead th:not([aria-sort]) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .cards tbody tr {
+      border-bottom: 1px solid var(--cs-color-border);
+      padding-block: var(--cs-space-2);
+    }
+    .cards tbody td {
+      border: 0;
+      padding: 0.125rem 0;
+    }
+    .cards td[data-label]::before {
+      content: attr(data-label) ": ";
+      color: var(--cs-color-text-muted);
     }
   }
   .btn-primary {

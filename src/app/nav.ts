@@ -11,7 +11,15 @@ export const nav = [
   },
   { title: "money", items: [{ key: "payroll", path: "/payroll", icon: "wallet" }] },
   { title: "insights", items: [{ key: "reports", path: "/reports", icon: "chart" }] },
+  {
+    title: "administration",
+    items: [
+      { key: "users", path: "/users", icon: "people", needs: "core.assignment.view" },
+      { key: "roles", path: "/roles", icon: "shield", needs: "core.role.view" },
+      { key: "audit", path: "/audit", icon: "list", needs: "core.audit.view" },
+    ],
+  },
 ] as const satisfies readonly {
   title: string;
-  items: readonly { key: string; path: string; icon: IconName }[];
+  items: readonly { key: string; path: string; icon: IconName; needs?: string }[];
 }[];

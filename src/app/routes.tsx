@@ -1,4 +1,8 @@
 import type { RouteObject } from "react-router";
+import { AuditPage } from "../admin/Audit";
+import { PersonPage } from "../admin/Person";
+import { RolePage, RolesPage } from "../admin/Roles";
+import { UsersPage } from "../admin/Users";
 import { ForgotPasswordPage, InvitationPage, ResetPasswordPage } from "../auth/EmailLinks";
 import { RequireSession } from "../auth/Gate";
 import { SetupMfaPage } from "../auth/SetupMfa";
@@ -22,9 +26,16 @@ export const routes: RouteObject[] = [
         // A crash inside a page keeps the menu usable.
         errorElement: <ErrorPage />,
         children: [
-          ...nav.flatMap((group) =>
-            group.items.map((item) => ({ path: item.path, element: <SectionPage /> })),
-          ),
+          // Sections not built yet.
+          ...nav
+            .flatMap((group) => [...group.items])
+            .filter((item) => !("needs" in item))
+            .map((item) => ({ path: item.path, element: <SectionPage /> })),
+          { path: "/users", element: <UsersPage /> },
+          { path: "/users/:id", element: <PersonPage /> },
+          { path: "/roles", element: <RolesPage /> },
+          { path: "/roles/:id", element: <RolePage /> },
+          { path: "/audit", element: <AuditPage /> },
           { path: "/account", element: <AccountPage /> },
           { path: "*", element: <NotFoundPage /> },
         ],

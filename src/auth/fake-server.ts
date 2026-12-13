@@ -7,6 +7,7 @@ export const me: Me = {
   is_owner: false,
   mfa_enabled: false,
   mfa_setup_required: false,
+  permissions: [],
 };
 
 type Answer = { status?: number; body?: unknown };

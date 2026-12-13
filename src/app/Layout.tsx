@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, Outlet, useNavigation } from "react-router";
+import { useSession } from "../auth/session";
 import { Icon } from "../components/icons";
 import { Loading } from "../components/StateView";
 import { nav } from "./nav";
@@ -9,10 +10,19 @@ import { Tools } from "./Tools";
 
 function Menu({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
+  const { me } = useSession();
+  const groups = nav
+    .map((group) => ({
+      title: group.title,
+      items: group.items.filter(
+        (item) => !("needs" in item) || me?.permissions.includes(item.needs),
+      ),
+    }))
+    .filter((group) => group.items.length > 0);
   return (
     <nav aria-label={t("nav.label")} className="flex flex-col gap-4">
       <p className="px-2 text-base font-bold">{t("app.name")}</p>
-      {nav.map((group) => (
+      {groups.map((group) => (
         <div key={group.title} className="flex flex-col gap-1 border-t border-line pt-3">
           <h2 className="px-2 pb-1 text-[0.65rem] tracking-widest text-muted uppercase">
             {t(`nav.${group.title}`)}
@@ -21,7 +31,7 @@ function Menu({ onNavigate }: { onNavigate?: () => void }) {
             <NavLink
               key={item.path}
               to={item.path}
-              end
+              end={item.path === "/"}
               onClick={onNavigate}
               className="flex min-h-9 items-center gap-3 rounded-[10px] px-2 text-muted aria-[current=page]:bg-raised aria-[current=page]:text-fg"
             >
