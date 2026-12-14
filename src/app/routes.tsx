@@ -3,12 +3,19 @@ import { AuditPage } from "../admin/Audit";
 import { PersonPage } from "../admin/Person";
 import { RolePage, RolesPage } from "../admin/Roles";
 import { UsersPage } from "../admin/Users";
+import { InboxPage } from "../approvals/Inbox";
+import { RequestPage } from "../approvals/Request";
 import { ForgotPasswordPage, InvitationPage, ResetPasswordPage } from "../auth/EmailLinks";
 import { RequireSession } from "../auth/Gate";
 import { SetupMfaPage } from "../auth/SetupMfa";
 import { SignInPage } from "../auth/SignIn";
+import { BuilderPage } from "../forms/Builder";
+import { FillPage } from "../forms/Fill";
+import { AnswersPage, FormsPage } from "../forms/Forms";
 import { ErrorPage, NotFoundPage, SectionPage } from "../pages";
 import { AccountPage } from "../pages/Account";
+import { DesignerPage } from "../pipelines/Designer";
+import { PipelinesPage } from "../pipelines/Pipelines";
 import { Layout } from "./Layout";
 import { nav } from "./nav";
 
@@ -29,8 +36,17 @@ export const routes: RouteObject[] = [
           // Sections not built yet.
           ...nav
             .flatMap((group) => [...group.items])
-            .filter((item) => !("needs" in item))
+            .filter((item) => !("needs" in item) && !("built" in item))
             .map((item) => ({ path: item.path, element: <SectionPage /> })),
+          { path: "/approvals", element: <InboxPage /> },
+          { path: "/approvals/:id", element: <RequestPage /> },
+          { path: "/forms", element: <FormsPage /> },
+          { path: "/forms/new", element: <BuilderPage /> },
+          { path: "/forms/:id", element: <FillPage /> },
+          { path: "/forms/:id/edit", element: <BuilderPage /> },
+          { path: "/forms/:id/answers", element: <AnswersPage /> },
+          { path: "/pipelines", element: <PipelinesPage /> },
+          { path: "/pipelines/:id", element: <DesignerPage /> },
           { path: "/users", element: <UsersPage /> },
           { path: "/users/:id", element: <PersonPage /> },
           { path: "/roles", element: <RolesPage /> },

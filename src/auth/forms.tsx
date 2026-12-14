@@ -22,9 +22,15 @@ function problemText(error: unknown, t: TFunction): string {
     case "system_role":
     case "already_assigned":
     case "forbidden":
+    case "not_pending":
+    case "in_use":
+    case "infected":
+    case "scan_unavailable":
       return t(`error.${error.code}`);
   }
-  if (error.status === 422 && error.errors.name) return t("error.name_taken");
+  if (error.status === 422 && (error.errors.name || error.errors.title))
+    return t("error.name_taken");
+  if (error.status === 422 && error.errors.file) return t("error.file_refused");
   if (error.status === 422 && error.errors.password) return t("error.password_rule");
   return t("error.generic");
 }

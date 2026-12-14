@@ -18,6 +18,7 @@
     "@codoco-technologies-ltd/shared-ts": "0.1.1",
     "@fontsource/anek-bangla": "5.3.1",
     "@fontsource/space-grotesk": "5.3.1",
+    "@tanstack/react-table": "^9.3.1",
     "i18next": "27.2.12",
     "react": "19.3.1",
     "react-dom": "19.3.1",

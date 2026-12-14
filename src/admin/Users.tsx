@@ -1,10 +1,9 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { DataTable, type Column } from "../components/DataTable";
 import {
-  Empty,
   FilterInput,
   Loaded,
-  Pager,
   Select,
   useFilters,
   useLoad,
@@ -26,7 +25,6 @@ export function StatusChip({ status }: { status: Person["status"] }) {
 export function UsersPage() {
   const { t } = useTranslation();
   const filters = useFilters();
-  const sort = filters.get("sort") || "name";
   const users = useLoad<Page<Person>>("/users", {
     search: filters.get("search") || undefined,
     role: filters.get("role") || undefined,
@@ -36,6 +34,41 @@ export function UsersPage() {
   });
   // Without the right to see roles there is simply no role filter.
   const roles = useLoad<{ data: Role[] }>("/roles");
+  const columns: Column<Person>[] = [
+    {
+      id: "name",
+      header: t("field.name"),
+      meta: { sort: "name" },
+      cell: ({ row }) => (
+        <Link to={`/users/${row.original.id}`} className="link">
+          {row.original.name}
+        </Link>
+      ),
+    },
+    { id: "signsIn", header: t("users.signsIn"), cell: ({ row }) => row.original.sign_in ?? "—" },
+    {
+      id: "roles",
+      header: t("users.roles"),
+      cell: ({ row: { original: person } }) => (
+        <span className="inline-flex flex-wrap gap-1">
+          {person.is_owner && <span className="chip">{t("users.owner")}</span>}
+          {person.roles.map((role) => (
+            <span key={role.id} className="chip">
+              {role.name}
+            </span>
+          ))}
+          {!person.is_owner && person.roles.length === 0 && (
+            <span className="text-muted">{t("users.noRole")}</span>
+          )}
+        </span>
+      ),
+    },
+    {
+      id: "status",
+      header: t("users.status"),
+      cell: ({ row }) => <StatusChip status={row.original.status} />,
+    },
+  ];
 
   return (
     <>
@@ -75,61 +108,7 @@ export function UsersPage() {
       </div>
       <Loaded load={users}>
         {(page) => (
-          <section className="panel flex flex-col gap-3 p-4">
-            {page.data.length === 0 ? (
-              <Empty title={t("users.none")}>
-                <Link to="/users" className="btn">
-                  {t("list.clear")}
-                </Link>
-              </Empty>
-            ) : (
-              <table className="cards">
-                <thead>
-                  <tr>
-                    <th aria-sort={sort === "name" ? "ascending" : "descending"}>
-                      <button onClick={() => filters.set("sort", sort === "name" ? "-name" : "")}>
-                        {t("field.name")} <span aria-hidden>{sort === "name" ? "↑" : "↓"}</span>
-                      </button>
-                    </th>
-                    <th>{t("users.signsIn")}</th>
-                    <th>{t("users.roles")}</th>
-                    <th>{t("users.status")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {page.data.map((person) => (
-                    <tr key={person.id}>
-                      <td data-label={t("field.name")}>
-                        <Link to={`/users/${person.id}`} className="link">
-                          {person.name}
-                        </Link>
-                      </td>
-                      <td data-label={t("users.signsIn")} className="break-all">
-                        {person.sign_in ?? "—"}
-                      </td>
-                      <td data-label={t("users.roles")}>
-                        <span className="inline-flex flex-wrap gap-1">
-                          {person.is_owner && <span className="chip">{t("users.owner")}</span>}
-                          {person.roles.map((role) => (
-                            <span key={role.id} className="chip">
-                              {role.name}
-                            </span>
-                          ))}
-                          {!person.is_owner && person.roles.length === 0 && (
-                            <span className="text-muted">{t("users.noRole")}</span>
-                          )}
-                        </span>
-                      </td>
-                      <td data-label={t("users.status")}>
-                        <StatusChip status={person.status} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-            <Pager page={page} onPage={(next) => filters.set("page", String(next))} />
-          </section>
+          <DataTable columns={columns} page={page} defaultSort="name" none={t("users.none")} />
         )}
       </Loaded>
     </>
