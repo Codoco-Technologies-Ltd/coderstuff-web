@@ -62,7 +62,7 @@ test("picked requests are approved one by one, at the step that was shown", asyn
   open("/approvals");
 
   fireEvent.click(await screen.findByLabelText("Select all"));
-  fireEvent.click(screen.getByRole("button", { name: "Approve 2" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Approve 2" }));
 
   expect(await screen.findByText(/Approved 1 request\. 1 could not be approved/)).toBeTruthy();
   expect(server.bodies("POST /approvals/r2/actions")).toEqual([{ action: "approve", step: 1 }]);
