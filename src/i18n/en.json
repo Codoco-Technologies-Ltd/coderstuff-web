@@ -352,7 +352,12 @@
     "field_parent_id": "Under",
     "field_locale": "Language",
     "field_week_start": "Week starts on",
-    "field_fiscal_year_start_month": "Fiscal year starts in month"
+    "field_fiscal_year_start_month": "Fiscal year starts in month",
+    "action_file_created": "Uploaded a file",
+    "action_file_deleted": "Deleted a file",
+    "action_file_refused": "Refused a file with a virus",
+    "kind_file": "Files",
+    "field_size": "Size in bytes"
   },
   "perm": {
     "core_role_view": "See roles and what they allow",

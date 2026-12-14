@@ -122,6 +122,7 @@ export function AuditPage() {
                 "branch",
                 "department",
                 "settings",
+                "file",
               ] as const
             ).map((kind) => (
               <option key={kind} value={kind}>

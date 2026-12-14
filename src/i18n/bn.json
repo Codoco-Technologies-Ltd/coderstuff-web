@@ -352,7 +352,12 @@
     "field_parent_id": "যার অধীনে",
     "field_locale": "ভাষা",
     "field_week_start": "সপ্তাহ শুরু",
-    "field_fiscal_year_start_month": "অর্থবছর শুরুর মাস"
+    "field_fiscal_year_start_month": "অর্থবছর শুরুর মাস",
+    "action_file_created": "ফাইল আপলোড করেছেন",
+    "action_file_deleted": "ফাইল মুছেছেন",
+    "action_file_refused": "ভাইরাসসহ ফাইল প্রত্যাখ্যাত",
+    "kind_file": "ফাইল",
+    "field_size": "আকার (বাইট)"
   },
   "perm": {
     "core_role_view": "ভূমিকা ও সেগুলোর অনুমতি দেখা",
