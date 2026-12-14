@@ -123,6 +123,9 @@ export function AuditPage() {
                 "department",
                 "settings",
                 "file",
+                "form",
+                "pipeline",
+                "approval",
               ] as const
             ).map((kind) => (
               <option key={kind} value={kind}>
