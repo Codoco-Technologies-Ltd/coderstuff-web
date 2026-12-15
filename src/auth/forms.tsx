@@ -26,6 +26,8 @@ function problemText(error: unknown, t: TFunction): string {
     case "in_use":
     case "infected":
     case "scan_unavailable":
+    case "not_entitled":
+    case "limit_reached":
       return t(`error.${error.code}`);
   }
   if (error.status === 422 && (error.errors.name || error.errors.title))

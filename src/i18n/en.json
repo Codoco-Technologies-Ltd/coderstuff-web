@@ -177,6 +177,8 @@
     "not_pending": "This request has already moved on.",
     "infected": "A virus was found in that file, so it was not saved.",
     "scan_unavailable": "Files cannot be checked right now. Try again shortly.",
+    "not_entitled": "Your plan does not include this.",
+    "limit_reached": "Your plan limit is reached. Upgrade your plan or free some space.",
     "file_refused": "That file was not accepted. Check its type and size."
   },
   "list": {
