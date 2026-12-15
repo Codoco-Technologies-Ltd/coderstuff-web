@@ -28,6 +28,7 @@ function problemText(error: unknown, t: TFunction): string {
     case "scan_unavailable":
     case "not_entitled":
     case "limit_reached":
+    case "suspended":
       return t(`error.${error.code}`);
   }
   if (error.status === 422 && (error.errors.name || error.errors.title))
